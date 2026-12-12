@@ -1,4 +1,4 @@
-## Doololly, An extension to a Doojigger plugin.. 
+## Doololly, A drop-in module added to a Doojigger plugin. 
 [![EarthAsylum Consulting](https://img.shields.io/badge/EarthAsylum-Consulting-0?&labelColor=6e9882&color=707070)](https://earthasylum.com/)
 [![WordPress](https://img.shields.io/badge/WordPress-Plugins-grey?logo=wordpress&labelColor=blue)](https://wordpress.org/plugins/search/EarthAsylum/)
 [![eacDoojigger](https://img.shields.io/badge/Requires-%7Beac%7DDoojigger-da821d)](https://eacDoojigger.earthasylum.com/)
@@ -11,7 +11,7 @@ Author:             [EarthAsylum Consulting](https://www.earthasylum.com)
 Last Updated:       15-Oct-2026  
 Contributors:       [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Donate link:        https://github.com/sponsors/EarthAsylum  
-Requires EAC:       3.3  
+Requires EAC:       3.4  
 WordPress URI:      https://wordpress.org/plugins/search/earthasylum/  
 GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/  
 
@@ -19,7 +19,7 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 
 _doololly_ (n)
 1. Any nameless small object, typically some form of gadget.
-2. *An extension to a Doojigger plugin.*
+2. *A drop-in module added to a Doojigger plugin*
 
 ### Description
 
