@@ -132,9 +132,7 @@ class MyAwesomeDoololly extends \EarthAsylumConsulting\abstract_extension {
 
 		ob_start();
 		?>
-			<p>
-				This template can be used to quickly start your first Doololly/Doohickey plugin.
-			</p>
+			<p>This template can be used to quickly start your first Doololly/Doohickey plugin.</p>
 			<p>
 				For further, more detailed examples, see
 				<a href="https://github.com/EarthAsylum/myAwesomePlugin" target="_blank">myAwesomePlugin</a>.
@@ -180,4 +178,4 @@ class MyAwesomeDoololly extends \EarthAsylumConsulting\abstract_extension {
 /**
  * return a new instance of this class
  */
-if (isset($this)) return new MyAwesomeDoololly($this);
+return new MyAwesomeDoololly($this);

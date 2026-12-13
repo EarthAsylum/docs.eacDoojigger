@@ -41,13 +41,12 @@ final class MyAwesomeDoohickey {
 	/**
 	 * Appends this plugin's `/extensions` path to {eac}Doojigger's scan list.
 	 *
-	 * @param array<string, array<int, string>> $extension_directories Registered extension paths keyed by plugin basename.
-	 * @return array<string, array<int, string>> Modified array including this Doohickey's directory.
+	 * @param array $extension_directories Registered extension paths keyed by plugin basename.
+	 * @return array Modified array including this Doohickey's directory.
 	 */
 	public function register_extension_directory( array $extension_directories ): array
 	{
 		$extension_directories[ plugin_basename( __FILE__ ) ] = [ plugin_dir_path( __FILE__ ) ];
-
 		return $extension_directories;
 	}
 }
