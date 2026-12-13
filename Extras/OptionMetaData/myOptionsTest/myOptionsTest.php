@@ -13,7 +13,7 @@
  * @wordpress-plugin
  * Plugin Name:			My Options Test
  * Description:			My Options Test - Provides examples of input types, parameters, and processing callbacks & filters.
- * Version:				1.4.3
+ * Version:				1.5.0
  * Requires at least:	5.9
  * Requires PHP:		8.2
  * Author:				Kevin Burkholder @ EarthAsylum Consulting

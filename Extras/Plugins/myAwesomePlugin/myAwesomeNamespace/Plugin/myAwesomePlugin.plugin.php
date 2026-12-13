@@ -6,7 +6,7 @@
  * @package		myAwesomePlugin, {eac}Doojigger derivative
  * @author		Kevin Burkholder <KBurkholder@EarthAsylum.com>
  * @copyright	Copyright (c) 2026 EarthAsylum Consulting <www.earthasylum.com>
- * @version		26.0921.1
+ * @version		26.1213.1
  */
 
 namespace myAwesomeNamespace\Plugin;
@@ -27,6 +27,8 @@ class myAwesomePlugin extends \EarthAsylumConsulting\abstract_context
 	/**
 	 * constructor method
 	 *
+	 * Keep heavy logic out of `__construct()`; defer runtime code to `initialize()`.
+	 *
 	 * @param array plugin header passed from loader script
 	 * @return void
 	 */
@@ -38,15 +40,6 @@ class myAwesomePlugin extends \EarthAsylumConsulting\abstract_context
 
 		if ($this->is_admin())
 		{
-			// Register plugin options
-			$this->add_action( "options_settings_page", 		array($this, 'admin_options_settings') );
-
-			// Add contextual help
-			$this->add_action( 'options_settings_help', 		array($this, 'admin_options_help') );
-
-			// used by optionExport in standard_options trait to process export url (admin_post)
-			$this->standard_options('optionExport_action');
-
 			// When this plugin is activated
 			register_activation_hook($header['PluginFile'],		array($this, 'admin_plugin_activated') );
 
@@ -58,6 +51,29 @@ class myAwesomePlugin extends \EarthAsylumConsulting\abstract_context
 
 			// When this plugin is updated ('myAwesomePlugin_version_updated')
 			$this->add_action( 'version_updated', 				array($this, 'admin_plugin_updated'), 10, 3 );
+		}
+	}
+
+
+	/**
+	 * Called after instantiating and loading extensions
+	 *
+	 * @return	void
+	 */
+	public function initialize(): void
+	{
+		if ( ! parent::initialize() ) return; // disabled
+
+		if ($this->is_admin())
+		{
+			// Register plugin options/fields
+			$this->add_action( "options_settings_page", 		array($this, 'admin_options_settings') );
+
+			// Add contextual help
+			$this->add_action( 'options_settings_help', 		array($this, 'admin_options_help') );
+
+			// used by optionExport in standard_options trait to process export url (admin_post)
+			$this->standard_options('optionExport_action');
  		}
 	}
 
@@ -129,7 +145,8 @@ class myAwesomePlugin extends \EarthAsylumConsulting\abstract_context
 		//	--eac-admin-base
 		//	--eac-admin-notify
 		//	--eac-admin-highlight
-		//	--eac-admin-icon:
+		//	--eac-admin-darker
+		//	--eac-admin-icon
 		//	--eac-admin-subtle:
 		return preg_replace(
 			"/(My Awesome Plugin|myAwesomePlugin)/",
@@ -173,17 +190,6 @@ class myAwesomePlugin extends \EarthAsylumConsulting\abstract_context
 
 
 	/**
-	 * Called after instantiating and loading extensions
-	 *
-	 * @return	void
-	 */
-	public function initialize(): void
-	{
-		parent::initialize();
-	}
-
-
-	/**
 	 * Add actions and filters
 	 * Called after instantiating, loading extensions and initializing
 	 *
@@ -193,7 +199,7 @@ class myAwesomePlugin extends \EarthAsylumConsulting\abstract_context
 	{
 		parent::addActionsAndFilters();
 
-		if (is_admin())
+		if ($this->is_admin())
 		{
 			/*
 			 * Optional - add links to the plugins page listing - Documentation, Support after Settings.
@@ -221,20 +227,6 @@ class myAwesomePlugin extends \EarthAsylumConsulting\abstract_context
 						$pluginLinks
 					);
 				},20,3
-			);
-			/*
-			 * Optional - on plugins page, plugin_row_meta filter, add 'Sponsor' link
-			 */
-			add_filter( 'plugin_row_meta', function($pluginMeta, $pluginSlug, $pluginData, $status)
-				{
-					if ($pluginSlug == $this->PLUGIN_SLUG)
-					{
-						$pluginMeta['Sponsor'] =
-							'<a href="https://github.com/sponsors/EarthAsylum" target="_blank">'.
-							'<span class="dashicons dashicons-heart" style="color:#c00;font-size:13px;line-height:1.5"></span>Sponsor</a>';
-					}
-					return $pluginMeta;
-				},20,4
 			);
 		}
 	}
@@ -267,10 +259,7 @@ class myAwesomePlugin extends \EarthAsylumConsulting\abstract_context
 	 */
 	public function admin_plugin_activated(bool $isNetwork=false)
 	{
-		add_action('admin_notices', function()
-		{
-			$this->add_admin_notice($this->pluginHeader('title') . ' activated.', 'success');
-		});
+		$this->add_admin_notice($this->className . ' activated.', 'success');
 	}
 
 
@@ -282,10 +271,7 @@ class myAwesomePlugin extends \EarthAsylumConsulting\abstract_context
 	 */
 	public function admin_plugin_deactivated(bool $isNetwork=false)
 	{
-		add_action('admin_notices', function()
-		{
-			$this->add_admin_notice($this->pluginHeader('Title') . ' deactivated.', 'success');
-		});
+		$this->add_admin_notice($this->pluginHeader('Title') . ' deactivated.', 'success');
 	}
 
 
@@ -301,10 +287,7 @@ class myAwesomePlugin extends \EarthAsylumConsulting\abstract_context
 	 */
 	public function admin_plugin_installed($curVersion, $newVersion, $asNetworkAdmin)
 	{
-		add_action('admin_notices', function()
-		{
-			$this->add_admin_notice($this->pluginHeader('Title') . ' installed.', 'success');
-		});
+		$this->add_admin_notice($this->className . ' installed.', 'success');
 	}
 
 
@@ -320,9 +303,6 @@ class myAwesomePlugin extends \EarthAsylumConsulting\abstract_context
 	 */
 	public function admin_plugin_updated($curVersion, $newVersion, $asNetworkAdmin)
 	{
-		add_action('admin_notices', function()
-		{
-			$this->add_admin_notice($this->pluginHeader('Title') . ' updated.', 'success');
-		});
+		$this->add_admin_notice($this->pluginHeader('Title') . ' updated.', 'success');
 	}
 }

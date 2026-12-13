@@ -12,7 +12,7 @@ namespace myAwesomeNamespace;
  * @wordpress-plugin
  * Plugin Name:			My Awesome Extension
  * Description:			My Awesome Extension
- * Version:				1.1.4
+ * Version:				1.2.0
  * Requires at least:	5.9
  * Requires PHP:		8.2
  * Author:				Kevin Burkholder @ EarthAsylum Consulting

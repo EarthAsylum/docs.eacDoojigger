@@ -13,7 +13,7 @@ namespace EarthAsylumConsulting;
  * @wordpress-plugin
  * Plugin Name:			myFunctions
  * Description:			myFunctions loads custom php functions, JavaScript and Stylesheet
- * Version:				1.1.2
+ * Version:				1.2.0
  * Requires at least:	5.9
  * Requires PHP:		8.2
  * Author:				Kevin Burkholder @ EarthAsylum Consulting

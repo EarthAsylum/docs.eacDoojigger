@@ -9,8 +9,7 @@ if (! class_exists(__NAMESPACE__.'\test_api_debugging_extension', false) )
 	 * @category	WordPress Plugin
 	 * @package		{eac}Doojigger
 	 * @author		Kevin Burkholder <KBurkholder@EarthAsylum.com>
-	 * @copyright	Copyright (c) 2022 EarthAsylum Consulting <www.EarthAsylum.com>
-	 * @version		1.x
+	 * @copyright	Copyright (c) 2026 EarthAsylum Consulting <www.EarthAsylum.com>
 	 * @link		https://eacDoojigger.earthasylum.com/
 	 * @see 		https://eacDoojigger.earthasylum.com/phpdoc/
 	 */
@@ -20,7 +19,12 @@ if (! class_exists(__NAMESPACE__.'\test_api_debugging_extension', false) )
 		/**
 		 * @var string extension version
 		 */
-		const VERSION	= '23.1005.1';
+		const VERSION	= '26.1213.1';
+
+		/**
+		 * @var string current WP user
+		 */
+		public $current_user	= null;
 
 
 		/**
@@ -32,6 +36,17 @@ if (! class_exists(__NAMESPACE__.'\test_api_debugging_extension', false) )
 		public function __construct($plugin)
 		{
 			parent::__construct($plugin);
+		}
+
+
+		/**
+		 * initialize method - called from main plugin
+		 *
+		 * @return 	void
+		 */
+		public function initialize()
+		{
+			if ( ! parent::initialize() ) return; // disabled
 
 			if ($this->is_admin() && $this->isEnabled('debugging_extension'))
 			{
@@ -55,17 +70,7 @@ if (! class_exists(__NAMESPACE__.'\test_api_debugging_extension', false) )
 					);
 				},99);
 			}
-		}
 
-
-		/**
-		 * initialize method - called from main plugin
-		 *
-		 * @return 	void
-		 */
-		public function initialize()
-		{
-			if ( ! parent::initialize() ) return; // disabled
 			$this->current_user = wp_get_current_user();
 		}
 

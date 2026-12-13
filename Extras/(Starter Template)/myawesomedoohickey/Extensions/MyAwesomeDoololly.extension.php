@@ -66,7 +66,7 @@ class MyAwesomeDoololly extends \EarthAsylumConsulting\abstract_extension {
 	 */
 	public function initialize(): void
 	{
-		parent::initialize();
+		if ( ! parent::initialize() ) return; // disabled
 
 		add_action('admin_init', function()
 		{
@@ -136,6 +136,8 @@ class MyAwesomeDoololly extends \EarthAsylumConsulting\abstract_extension {
 			<p>
 				For further, more detailed examples, see
 				<a href="https://github.com/EarthAsylum/myAwesomePlugin" target="_blank">myAwesomePlugin</a>.
+				and/or the
+				<a href="https://github.com/EarthAsylum/docs.eacDoojigger/wiki" target="_blank">{eac}Doojigger Wiki</a> pages.
 			</P>
 		<?php
 		$content = ob_get_clean();

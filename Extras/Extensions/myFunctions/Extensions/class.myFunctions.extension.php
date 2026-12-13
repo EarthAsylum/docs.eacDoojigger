@@ -18,7 +18,7 @@ class functions_extension extends \EarthAsylumConsulting\abstract_extension
 	/**
 	 * @var string extension version
 	 */
-	const VERSION	= '26.1119.1';
+	const VERSION	= '26.1213.1';
 
 
 	/**
@@ -30,6 +30,17 @@ class functions_extension extends \EarthAsylumConsulting\abstract_extension
 	public function __construct($plugin)
 	{
 		parent::__construct($plugin, self::DEFAULT_DISABLED);
+	}
+
+
+	/**
+	 * initialize method - called from main plugin
+	 *
+	 * @return 	void
+	 */
+	public function initialize()
+	{
+		if ( ! parent::initialize() ) return; // disabled
 
 		$this->registerExtension( $this->className );	// loads on 'General' tab
 		// Register plugin options when needed
@@ -62,17 +73,6 @@ class functions_extension extends \EarthAsylumConsulting\abstract_extension
 				),
 			]
 		);
-	}
-
-
-	/**
-	 * initialize method - called from main plugin
-	 *
-	 * @return 	void
-	 */
-	public function initialize()
-	{
-		if ( ! parent::initialize() ) return; // disabled
 	}
 
 

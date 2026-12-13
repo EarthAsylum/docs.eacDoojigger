@@ -10,7 +10,7 @@ namespace myAwesomeNamespace\Plugin;
  * @package		myOptionsTest, {eac}Doojigger derivative
  * @author		Kevin Burkholder <KBurkholder@EarthAsylum.com>
  * @copyright	Copyright (c) 2026 EarthAsylum Consulting <www.earthasylum.com>
- * @version		26.1119.1
+ * @version		26.1213.1
  */
 
 if (! defined( 'ABSPATH' )) exit;
@@ -73,16 +73,29 @@ class myOptionsTest extends \EarthAsylumConsulting\abstract_context
 		parent::__construct($header);
 
 		$this->logInfo('version '.$this->getVersion().' '.wp_date('Y-m-d H:i:s',filemtime(__FILE__)),__CLASS__);
+	}
 
-		/* we only need to do this on our admin settings page */
+
+	/**
+	 * Called after instantiating and loading extensions
+	 *
+	 * @return	void
+	 */
+	public function initialize(): void
+	{
+		parent::initialize();
+
 		if ($this->is_admin())
 		{
-			// Register plugin options
-			$this->add_action( "options_settings_page", 		array($this, 'admin_options_settings') );
 			// Add contextual help
 			$this->pluginHelpEnabled(true,true);  				// turn on help system, with field-level help
+
+			// Register plugin options/fields
+			$this->add_action( "options_settings_page", 		array($this, 'admin_options_settings') );
+
+			// Add contextual help
 			$this->add_action( 'options_settings_help', 		array($this, 'admin_options_help') );
-		}
+ 		}
 	}
 
 

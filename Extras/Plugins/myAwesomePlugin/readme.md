@@ -8,12 +8,12 @@
 
 Plugin URI: 		https://github.com/EarthAsylum/myAwesomePlugin  
 Author:             [Me](https://www.myawesomeserver.com/profile/me)  
-Stable tag:         1.3.7  
-Last Updated:       19-Nov-2026  
+Stable tag:         1.4.0  
+Last Updated:       13-Dec-2026  
 Requires at least:  5.9  
-Tested up to:       7.1  
+Tested up to:       7.2  
 Requires PHP:       8.2  
-Requires EAC:       3.1  
+Requires EAC:       3.4  
 Support link: 		https://github.com/EarthAsylum/docs.eacDoojigger  
 License: 			GPLv3 or later  
 License URI: 		https://www.gnu.org/licenses/gpl.html  

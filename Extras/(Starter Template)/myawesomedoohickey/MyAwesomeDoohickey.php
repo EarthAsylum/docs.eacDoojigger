@@ -4,16 +4,17 @@
  * Plugin URI:        https://example.com
  * Description:       Starter standalone extension plugin ("Doohickey") for {eac}Doojigger.
  * Version:           1.0.0
- * Requires at least: 5.8
+ * Requires at least: 5.9
  * Requires PHP:      8.2
  * Author:            Your Name
- * License:           GPL-2.0-or-later
- * Text Domain:       my-awesome-doohickey
+ * License:           GPLv3 or later
+ * License URI:       https://www.gnu.org/licenses/gpl.html
+ * Text Domain:       myawesomedoohickey
  *
- * @package MyAwesomeDoohickey
+ * @package myAwesomeDoohickey
  */
 
-namespace MyAwesomeNamespace;
+namespace myAwesomeNamespace;
 
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || exit;
@@ -28,7 +29,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @since 1.0.0
  */
-final class MyAwesomeDoohickey {
+final class myAwesomeDoohickey {
 
 	/**
 	 * Hooks into {eac}Doojigger's extension loader.
@@ -51,4 +52,4 @@ final class MyAwesomeDoohickey {
 	}
 }
 
-new MyAwesomeDoohickey();
+new myAwesomeDoohickey();

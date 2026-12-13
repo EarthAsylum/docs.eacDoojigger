@@ -13,10 +13,10 @@
  * @wordpress-plugin
  * Plugin Name:			My Awesome Plugin
  * Description:			EarthAsylum Consulting {eac}Doojigger Awesome derivative
- * Version:				1.3.7
+ * Version:				1.4.0
  * Requires at least:	5.9
  * Requires PHP:		8.2
- * Requires EAC:		3.1
+ * Requires EAC:		3.4
  * Plugin URI: 			https://github.com/EarthAsylum/myAwesomePlugin
  * Update URI: 			https://dev.earthasylum.net/software-updates/myAwesomePlugin.json
  * Author:				Kevin Burkholder @ EarthAsylum Consulting
@@ -42,6 +42,10 @@ namespace myAwesomeNamespace
 {
 	defined( 'ABSPATH' ) or exit;
 
+	/**
+	 * dependency.php provides an easy way to notify, install, activate
+	 * when a single plugin (like eacDoojigger) is missing.
+	 */
 	if (! class_exists( 'EarthAsylumConsulting\eacDoojigger', false ) )
 	{
 		require_once 'dependency.php';
@@ -60,7 +64,9 @@ namespace myAwesomeNamespace
 	 */
 	class myAwesomePlugin
 	{
+		// required for all derivative plugins, loads the plugin based on $plugin_detail
 		use \EarthAsylumConsulting\Traits\plugin_loader;
+		// environment checking, checks environment based on $plugin_detail
 		use \EarthAsylumConsulting\Traits\plugin_environment;
 
 		/**
@@ -100,7 +106,7 @@ namespace // global scope
 	}
 
 	/**
-	 * Run the plugin loader - only for php files
+	 * Run the plugin loader - only for code files
 	 */
  	\myAwesomeNamespace\myAwesomePlugin::loadPlugin(true);
 }

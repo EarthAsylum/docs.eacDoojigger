@@ -18,7 +18,7 @@ class myAwesomeExtension extends \EarthAsylumConsulting\abstract_extension
 	/**
 	 * @var string extension version
 	 */
-	const VERSION		= '26.1119.1';
+	const VERSION		= '26.1213.1';
 
 	/**
 	 * @var string extension tab name (if not set, add to 'General')
@@ -44,9 +44,21 @@ class myAwesomeExtension extends \EarthAsylumConsulting\abstract_extension
 	public function __construct($plugin)
 	{
 		parent::__construct($plugin, self::DEFAULT_DISABLED);
+	}
+
+
+	/**
+	 * Called after instantiating and loading extensions
+	 *
+	 * @return	void
+	 */
+	public function initialize(): void
+	{
+		if ( ! parent::initialize() ) return; // disabled
 
 		// $this->registerExtension( [ $this->className, 'awesome_examples' ] );	// loads on 'Awesome Examples' tab
 		$this->registerExtension( $this->className );								// loads on 'General' tab
+
 		// Register plugin options when needed
 		$this->add_action( "options_settings_page", array($this, 'admin_options_settings') );
 		// Add contextual help
@@ -129,17 +141,6 @@ class myAwesomeExtension extends \EarthAsylumConsulting\abstract_extension
 			'https://eacdoojigger.earthasylum.com/extensions/',
 			"Custom Plugin Extensions"
 		);
-	}
-
-
-	/**
-	 * initialize method - called from main plugin
-	 *
-	 * @return 	void
-	 */
-	public function initialize()
-	{
-		if ( ! parent::initialize() ) return; // disabled
 	}
 
 
