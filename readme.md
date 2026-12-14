@@ -8,7 +8,7 @@
 
 Plugin URI:             https://eacDoojigger.earthasylum.com/  
 Author:                 [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:           12-Dec-2026  
+Last Updated:           13-Dec-2026  
 Contributors:           [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Donate link:            https://github.com/sponsors/EarthAsylum  
 Support link:           https://github.com/EarthAsylum/eacDoojigger/issues  
@@ -80,7 +80,7 @@ _doodad_ (n)
 
 ### Summary
 
-{eac}Doojigger is a WordPress plugin framework: a base plugin that ships with a working set of security, debugging, encryption, session, and administration features, plus an architecture for building your own plugins and extensions on top of it without rewriting WordPress boilerplate each time.
+Even if you never write a single line of code, {eac}Doojigger works right out of the box as a lightweight, all-in-one site administration and security utility. Activating the base plugin gives site owners and agencies immediate access to practical day-to-day tools — including enhanced WordPress security hardening, a customizable maintenance mode, fast, enhanced option and transient management, built-in error logging, and streamlined administrative controls — replacing a handful of single-purpose utility plugins with one clean, cohesive dashboard.
 
 If you build or maintain multiple WordPress plugins — internal tools, client work, or products — {eac}Doojigger's abstract classes and traits handle the repetitive plumbing (activation/deactivation, multi-site awareness, options storage, updates, settings UI, logging) so your code only has to handle what's actually specific to your plugin.
 
