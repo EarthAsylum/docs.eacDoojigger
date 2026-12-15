@@ -7,7 +7,7 @@
 
 Plugin URI:         https://eacDoojigger.earthasylum.com/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Last Updated:       13-Dec-2026  
+Last Updated:       14-Dec-2026  
 Contributors:       [earthasylum](https://github.com/earthasylum),[kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
 Donate link:        https://github.com/sponsors/EarthAsylum  
 Requires EAC:       3.4  
@@ -24,11 +24,12 @@ GitHub URI:         https://github.com/EarthAsylum/docs.eacDoojigger/wiki/
 
 ### Description
 
-The {eac}Doojigger Extras can now be found at this [Github Repository](https://github.com/EarthAsylum/docs.eacDoojigger):
+The {eac}Doojigger Extras, found at this [Github Repository](https://github.com/EarthAsylum/docs.eacDoojigger):
 
 +   Documentation:
+    +   [Plugin Derivatives (doojiggers)](https://github.com/EarthAsylum/docs.eacDoojigger/wiki/Plugin-Derivatives)
     +   [Custom Extensions (doolollys)](https://github.com/EarthAsylum/docs.eacDoojigger/wiki/Custom-Extensions)
     +   [Github Wiki Pages](https://github.com/EarthAsylum/docs.eacDoojigger/wiki/)
 
 +   Download:
-    +   [{eac}Doojigger Extras](https://swregistry.earthasylum.com/software-updates/eacdoojigger-extras.zip)
+    +   [{eac}Doojigger Extras](https://eacdoojigger.earthasylum.com/software-updates/eacdoojigger-extras.zip)
