@@ -2,7 +2,7 @@
 namespace EarthAsylumConsulting;
 
 /**
- * Add myFunctions extension to {eac}Doojigger
+ * Add myFunctions Doololly to {eac}Doojigger
  *
  * @category	WordPress Plugin
  * @package		{eac}Doojigger
@@ -13,7 +13,7 @@ namespace EarthAsylumConsulting;
  * @wordpress-plugin
  * Plugin Name:			myFunctions
  * Description:			myFunctions loads custom php functions, JavaScript and Stylesheet
- * Version:				1.2.0
+ * Version:				1.2.1
  * Requires at least:	5.9
  * Requires PHP:		8.2
  * Author:				Kevin Burkholder @ EarthAsylum Consulting
@@ -62,7 +62,7 @@ class myFunctions
 					},20,3
 				);
 
-				$extensionDirectories[ plugin_basename( __FILE__ ) ] = [plugin_dir_path( __FILE__ ).'/Extensions'];
+				$extensionDirectories[ plugin_basename( __FILE__ ) ] = [plugin_dir_path( __FILE__ )];
 				return $extensionDirectories;
 			}
 		);
